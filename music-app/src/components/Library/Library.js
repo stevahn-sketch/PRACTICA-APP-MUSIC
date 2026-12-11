@@ -1,9 +1,7 @@
-
-import React, { Fragment } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { removeSong } from '../../redux/libraryActions';
-
-import {
+import React, {Fragment} from 'react';
+import {useSelector, useDispatch} from 'react-redux';
+import {removeSong} from '../../redux/slices/librarySlice';
+import{
     LibraryArticle,
     LibraryTitle,
     LibraryInfo,
@@ -12,8 +10,8 @@ import {
 } from './styles';
 
 const Library = () => {
+    const songs = useSelector(state => state.library);
 
-    const songs = useSelector(state => state);
     const dispatch = useDispatch();
 
     return (
@@ -22,15 +20,15 @@ const Library = () => {
 
             {songs.length === 0 ? (
                 <LibraryInfo>
-                    Aún no has agregado canciones a tu biblioteca.
+                    Aun no has agregado canciones a tu biblioteca. Agrega canciones para verlas aquí.
                 </LibraryInfo>
             ) : (
                 <section>
                     {songs.map((song) => {
-                        const { id, titulo, artista, album, duracion } = song;
+                        const {id, titulo, artista, album, duracion} = song;
 
                         return (
-                            <LibraryArticle key={id}>
+                            <LibraryArticle key = {id}>
                                 <LibrarySubTitle>
                                     {titulo}
                                 </LibrarySubTitle>
@@ -40,11 +38,11 @@ const Library = () => {
                                 </LibraryInfo>
 
                                 <LibraryInfo>
-                                    Álbum: {album || titulo}
+                                    Album: {album || titulo}
                                 </LibraryInfo>
 
                                 <LibraryInfo>
-                                    Duración: {duracion}
+                                    Duracion: {duracion}
                                 </LibraryInfo>
 
                                 <LibraryRemoveButton

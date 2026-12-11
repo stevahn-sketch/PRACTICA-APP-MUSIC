@@ -1,32 +1,40 @@
+import React, {useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {fetchSongs} from '../../redux/slices/searchSlice';
+import {SearchInput, SearchButton} from './styles';
 
-import React, { useState } from 'react';
-import { SearchInput, SearchButton } from './styles';
-
-const SearchBar = ({ onSearch }) => {
+const SearchBar = () => {
     const [artist, setArtist] = useState('');
+
+    const dispatch = useDispatch();
+
+    const loading = useSelector(
+        (state) => state.search.loading
+    );
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
-        if (artist.trim() === '') {
+        if(artist.trim() === '') {
             return;
         }
 
-        onSearch(artist.trim());
-    };
+        dispatch(fetchSongs(artist.trim()));
+    }
 
     return (
         <form onSubmit={handleSubmit}>
             <SearchInput
                 type="text"
-                placeholder="Escribe el nombre de un artista"
+                placeholder="Escribe el nombre del artista"
                 value={artist}
                 onChange={(e) => setArtist(e.target.value)}
             />
 
-            <SearchButton type="submit">
-                Buscar
+            <SearchButton type="submit" disabled={loading}>
+                {loading ? 'Buscando...' : 'Buscar'}
             </SearchButton>
+
+            {loading && <p>Buscando canciones...</p>}
         </form>
     );
 };

@@ -1,12 +1,30 @@
+
 import React from 'react';
 import { useParams } from 'react-router-dom';
+
 import useFetch from '../../hooks/useFetch';
-import { SongDetailsMain, SongDetailsHeader, SongDetailsHeaderTitle, SongDetailsHeaderSubTitle, SongDetailsInfo, SongDetailsSection, SongDetailsSectionInfo, SongDetailsTracksSection, SongDetailsTracksTitle, SongDetailsTracksList, SongDetailsTrackItem, SongDetailsTrackInfo } from './styles';
+
+import {
+    SongDetailsMain,
+    SongDetailsHeader,
+    SongDetailsHeaderTitle,
+    SongDetailsHeaderSubTitle,
+    SongDetailsInfo,
+    SongDetailsSection,
+    SongDetailsSectionInfo,
+    SongDetailsTracksSection,
+    SongDetailsTracksTitle,
+    SongDetailsTracksList,
+    SongDetailsTrackItem,
+    SongDetailsTrackInfo
+} from './styles';
 
 function SongDetails() {
-    const {id} = useParams();
+
+    const { id } = useParams();
 
     const albumUrl = `https://www.theaudiodb.com/api/v1/json/123/album.php?m=${id}`;
+
     const {
         data: albumData,
         loading: albumLoading,
@@ -15,6 +33,7 @@ function SongDetails() {
     } = useFetch(albumUrl);
 
     const tracksUrl = `https://www.theaudiodb.com/api/v1/json/123/track.php?m=${id}`;
+
     const {
         data: tracksData,
         loading: tracksLoading,
@@ -26,35 +45,44 @@ function SongDetails() {
     const tracks = tracksData?.track || [];
 
     if (albumLoading || tracksLoading) {
-        return <p>Cargando detalles del album y sus canciones...{albumLoading}</p>
+        return <p>Cargando detalles del álbum y sus canciones...</p>;
     }
 
     if (albumError) {
         return (
             <div>
-                <p>Error al consultar el album: {albumError}</p>
+                <p>Error al consultar el álbum: {albumError}</p>
 
                 <button onClick={retryAlbum}>
-                    Reintentar consulta de album
+                    Reintentar consulta de álbum
                 </button>
             </div>
-        )
+        );
     }
 
     if (!album) {
-        return <p>No se encontro informacion del album.</p>;
+        return <p>No se encontró información del álbum.</p>;
     }
 
     return (
         <SongDetailsMain>
 
             <SongDetailsHeader>
-                <SongDetailsHeaderTitle>Detalles del álbum</SongDetailsHeaderTitle>
-                <SongDetailsHeaderSubTitle>{album.strAlbum}</SongDetailsHeaderSubTitle>
-                <SongDetailsInfo>{album.strArtist}</SongDetailsInfo>
+                <SongDetailsHeaderTitle>
+                    Detalles del álbum
+                </SongDetailsHeaderTitle>
+
+                <SongDetailsHeaderSubTitle>
+                    {album.strAlbum}
+                </SongDetailsHeaderSubTitle>
+
+                <SongDetailsInfo>
+                    {album.strArtist}
+                </SongDetailsInfo>
             </SongDetailsHeader>
 
             <SongDetailsSection>
+
                 <SongDetailsSectionInfo>
                     <strong>Año:</strong>{' '}
                     {album.intYearReleased || 'No disponible'}
@@ -69,10 +97,14 @@ function SongDetails() {
                     <strong>Descripción:</strong>{' '}
                     {album.strDescriptionEN || 'No hay descripción disponible.'}
                 </SongDetailsSectionInfo>
+
             </SongDetailsSection>
 
             <SongDetailsTracksSection>
-                <SongDetailsTracksTitle>Canciones del álbum</SongDetailsTracksTitle>
+
+                <SongDetailsTracksTitle>
+                    Canciones del álbum
+                </SongDetailsTracksTitle>
 
                 {tracksError ? (
                     <div>
@@ -86,7 +118,9 @@ function SongDetails() {
                     <p>No se encontraron canciones para este álbum.</p>
                 ) : (
                     <SongDetailsTracksList>
+
                         {tracks.map((track) => {
+
                             const duration = Number(track.intDuration);
 
                             const durationText =
@@ -98,16 +132,21 @@ function SongDetails() {
 
                             return (
                                 <SongDetailsTrackItem key={track.idTrack}>
+
                                     <strong>{track.strTrack}</strong>
+
                                     <SongDetailsTrackInfo>
-                                        {' '} — Duración: {durationText}
-                                        {' '} — Pista: {track.intTrackNumber || 'No disponible'}
+                                        {' '}— Duración: {durationText}
+                                        {' '}— Pista: {track.intTrackNumber || 'No disponible'}
                                     </SongDetailsTrackInfo>
+
                                 </SongDetailsTrackItem>
                             );
                         })}
                     </SongDetailsTracksList>
+                    
                 )}
+
             </SongDetailsTracksSection>
 
         </SongDetailsMain>

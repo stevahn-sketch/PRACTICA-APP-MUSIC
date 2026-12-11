@@ -78,6 +78,18 @@ const SearchLink = styled(Link)`
     }
 `;
 
+const SearchLoading = styled.p`
+    color: #fff;
+    margin-top: 28px;
+    margin-left: 25px;
+`;
+
+const SearchError = styled.p`
+    color: #fff;
+    margin-top: 28px;
+    margin-left: 25px;
+`;
+
 export {
     SearchSection,
     SearchTitle,
@@ -85,5 +97,7 @@ export {
     SearchSubTitle,
     SearchInfo,
     SearchButton,
-    SearchLink
+    SearchLink,
+    SearchLoading,
+    SearchError
 }

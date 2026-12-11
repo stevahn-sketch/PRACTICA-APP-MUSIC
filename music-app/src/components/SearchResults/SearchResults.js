@@ -1,47 +1,47 @@
-
-import React, { Fragment } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { addSong } from '../../redux/libraryActions';
-
-import {
+import React, {Fragment} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {addSong} from '../../redux/slices/librarySlice';
+import{
     SearchSection,
     SearchTitle,
     SearchArticle,
     SearchSubTitle,
     SearchInfo,
     SearchButton,
-    SearchLink
+    SearchLink,
+    SearchError,
+    SearchLoading
 } from './styles';
 
-const SearchResults = ({
-    albums,
-    loading,
-    error,
-    retryFetch
-}) => {
+const SearchResults = ({retryFetch}) => {
 
     const dispatch = useDispatch();
 
-    const library = useSelector(state => state);
+    const albums = useSelector(state => state.search.results);
+    const loading = useSelector(state => state.search.loading);
+    const error = useSelector(state => state.search.error);
 
-    if (loading) {
-        return <p>Cargando...</p>;
+    const library = useSelector (state => state.library);
+
+    if(loading) {
+        return <SearchLoading>Cargando...</SearchLoading>;
     }
 
-    if (error) {
+    if(error) {
         return (
             <div>
-                <p>Ocurrio un error: {error}</p>
-                <p>Intenta realizar la busqueda nuevamente.</p>
-                <button onClick={retryFetch}>
-                    Reintentar busqueda
-                </button>
+                <SearchLoading>Ocurrio un error: {error}</SearchLoading>
+                <SearchError>Intenta realizar la busqueda nuevamente.</SearchError>
+
+                <SearchButton onClick={retryFetch}>
+                    Reintentar
+                </SearchButton>
             </div>
         );
     }
 
     if (!albums || albums.length === 0) {
-        return <SearchInfo>No se encontraron albumes.</SearchInfo>;
+        return <SearchInfo>No se encontraron álbumes.</SearchInfo>;
     }
 
     return (
@@ -52,13 +52,12 @@ const SearchResults = ({
 
             <SearchSection>
                 {albums.map((album) => {
-
                     const song = {
                         id: album.idAlbum,
                         titulo: album.strAlbum,
                         artista: album.strArtist,
                         album: album.strAlbum,
-                        duracion: 'No disponible'
+                        duracion: 'no disponible',
                     };
 
                     const isAdded = library.some(
@@ -76,7 +75,7 @@ const SearchResults = ({
                             </SearchInfo>
 
                             <SearchInfo>
-                                Año: {album.intYearReleased || 'No disponible'}
+                                Año: {album.intYearReleased || 'no disponible'}
                             </SearchInfo>
 
                             <SearchButton
@@ -84,17 +83,14 @@ const SearchResults = ({
                                 onClick={() => dispatch(addSong(song))}
                                 disabled={isAdded}
                             >
-                                {isAdded
-                                    ? 'Agregada'
-                                    : 'Agregar a la biblioteca'}
+                                {isAdded ? 'Agregada' : 'Agregar a la biblioteca'}
                             </SearchButton>
 
                             <SearchLink to={`/song/${album.idAlbum}`}>
                                 Ver detalles
                             </SearchLink>
-
                         </SearchArticle>
-                    );
+                    )
                 })}
             </SearchSection>
         </Fragment>

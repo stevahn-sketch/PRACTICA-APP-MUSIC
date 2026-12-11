@@ -1,6 +1,7 @@
 
 import './App.css';
-import React, { useEffect, useState } from 'react';
+
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
@@ -10,25 +11,13 @@ import SongDetails from './components/SongDetails/SongDetails';
 import Library from './components/Library/Library';
 import SearchBar from './components/SearchBar/SearchBar';
 
-import useFetch from './hooks/useFetch';
-
 import { ThemeProvider } from 'styled-components';
 import Theme from './theme/index';
 import GlobalStyle from './theme/GlobalStyles';
 
 function AppContent() {
 
-    const [searchedArtist, setSearchedArtist] = useState('');
-
-    const library = useSelector(state => state);
-
-    const apiUrl = searchedArtist
-        ? `https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=${encodeURIComponent(searchedArtist)}`
-        : null;
-
-    const { data, loading, error, refetch } = useFetch(apiUrl);
-
-    const albums = data?.album || [];
+    const library = useSelector(state => state.library);
 
     useEffect(() => {
         console.log('La app se ha cargado correctamente.');
@@ -52,14 +41,8 @@ function AppContent() {
                         path="/"
                         element={
                             <>
-                                <SearchBar onSearch={setSearchedArtist} />
-
-                                <SearchResults
-                                    albums={albums}
-                                    loading={loading}
-                                    error={error}
-                                    retryFetch={refetch}
-                                />
+                                <SearchBar />
+                                <SearchResults />
                             </>
                         }
                     />
